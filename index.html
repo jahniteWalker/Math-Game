@@ -64,13 +64,27 @@
 
   <section id="introduction">
     <h2>Introduction</h2>
-    <p>This project is a gamified math learning system built around an Arduino microcontroller designed to support SDG Goal 4, Quality Education, by providing an interactive and enjoyable way to improve math skills through technology.
-       Users can select difficulty tiers, solve generated problems via a physical keypad, and receive immediate visual and auditory feedback. This develops mental calculation speed and problem-solving skills while enabling people to practice math at their own pace.
+    <p>This project is a gamified math learning system built around an Arduino microcontroller designed to 
+      support SDG Goal 4, Quality Education, by providing an interactive and 
+      enjoyable way to improve math skills through technology.
+       Users can select difficulty tiers, solve generated problems via a physical keypad, and receive 
+       immediate visual and auditory feedback. This develops mental calculation speed and problem-solving 
+       skills while enabling people to practice math at their own pace.
     </p>
-    <p>The main goal of this project is to create engaging skill practice through four operations: addition, subtraction, multiplication, and division across 10 questions. Users can choose from four difficulties (Easy, Medium, Hard, and Extreme), which change the size of the numbers and the problem difficulty. The system is designed to be user-friendly and accessible for learners of all ages.</p>
-    <p>Another goal is to provide immediate and clear feedback. When a user enters a correct answer, a green LED lights up and the passive buzzer plays a high-pitch tone. A wrong answer triggers a red LED and a low-pitch tone. This immediate feedback helps users quickly understand their performance and encourages continued practice.</p>
-    <p>One major concern is the pin limitations of the Arduino Uno. Careful planning and efficient use of the available pins are required to accommodate the keypad, LEDs, buzzer, LCD, and other components. The system must also process keypad input quickly and reliably.</p>
-    <p>One mathematical issue is the random generation of division problems. The system must avoid a zero divisor and ensure that the generated quotient is a whole number. This requires logic that generates valid problems that remain challenging for the user.</p>
+    <p>The main goal of this project is to create engaging skill practice through four operations: 
+      addition, subtraction, multiplication, and division across 10 questions. Users can choose from four difficulties 
+      (Easy, Medium, Hard, and Extreme), which change the size of the numbers and the problem difficulty. 
+      The system is designed to be user-friendly and accessible for learners of all ages.</p>
+    <p>Another goal is to provide immediate and clear feedback. When a user enters a correct answer, a green LED 
+      lights up and the passive buzzer plays a high-pitch tone. A wrong answer triggers a red LED and a low-pitch 
+      tone. This immediate feedback helps users quickly understand their performance and encourages continued 
+      practice.</p>
+    <p>One major concern is the pin limitations of the Arduino Uno. Careful planning and efficient use of the 
+      available pins are required to accommodate the keypad, LEDs, buzzer, LCD, and other components. 
+      The system must also process keypad input quickly and reliably.</p>
+    <p>One mathematical issue is the random generation of division problems. 
+      The system must avoid a zero divisor and ensure that the generated quotient is a whole number. 
+      This requires logic that generates valid problems that remain challenging for the user.</p>
   </section>
 
   <section id="circuit-diagram">
