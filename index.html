@@ -64,20 +64,18 @@
 
   <section id="introduction">
     <h2>Introduction</h2>
-    <p>This project is a gamified math learning system built around an Arduino microcontroller desisgned to solve SDG goal 4 which is Quality Education by providing an interactive and enjoyable way of improving your math skills through technology. 
-       Users can select custom arithmetic operations and difficulty tiers, solve generated problems via a physical keypad, and receive immediate visual and auditory feedback.This develops mental calculation speed and problem solving skills while enabling people to practice math at their own pace. 
+    <p>This project is a gamified math learning system built around an Arduino microcontroller designed to support SDG Goal 4, Quality Education, by providing an interactive and enjoyable way to improve math skills through technology.
+       Users can select difficulty tiers, solve generated problems via a physical keypad, and receive immediate visual and auditory feedback. This develops mental calculation speed and problem-solving skills while enabling people to practice math at their own pace.
     </p>
-    The main goal of this project is to create engaging skill practice through four different operations: addition, subtraction, multiplication, and division across 10 questions. It even allows a customized experience by allowing users to choose from four different difficulities (Easy, Medium, Hard, Extreme), that change the amount of numbers and operations involed and the scale of the numbers. The system is designed to be user-friendly and accessible, making it suitable for learners of all ages.
-    Another goal is to make sure the feedback is immediate and clear, for example, when a user inputs an answer correctly, a green LED lights up and a passive buzzer plays a high pitch tone, while a wrong answer triggers a red LED and a low pitch tone. This immediate feedback helps users quickly understand their performance and encourages them to keep practicing.
-  </p>
-    One of the major concerns for this project is the pin limitations of the Arduino Uno, which has a limited number of digital and analog pins. This requires careful planning and efficient use of available pins to accommodate the keypad, LEDs, buzzer, and any other components. Additionally, the system must be designed to handle user input effectively, ensuring that the keypad is responsive and that the system can process inputs quickly to provide real time feedback.
-    One of the more math issues for this project is the random generation of division problems, which must make sure that the divisor is not zero and that the result is a whole number. This requires implenting logic to generate valid division problems that are still challenging for the user, while remaning possible for this project.
+    <p>The main goal of this project is to create engaging skill practice through four operations: addition, subtraction, multiplication, and division across 10 questions. Users can choose from four difficulties (Easy, Medium, Hard, and Extreme), which change the size of the numbers and the problem difficulty. The system is designed to be user-friendly and accessible for learners of all ages.</p>
+    <p>Another goal is to provide immediate and clear feedback. When a user enters a correct answer, a green LED lights up and the passive buzzer plays a high-pitch tone. A wrong answer triggers a red LED and a low-pitch tone. This immediate feedback helps users quickly understand their performance and encourages continued practice.</p>
+    <p>One major concern is the pin limitations of the Arduino Uno. Careful planning and efficient use of the available pins are required to accommodate the keypad, LEDs, buzzer, LCD, and other components. The system must also process keypad input quickly and reliably.</p>
+    <p>One mathematical issue is the random generation of division problems. The system must avoid a zero divisor and ensure that the generated quotient is a whole number. This requires logic that generates valid problems that remain challenging for the user.</p>
   </section>
 
   <section id="circuit-diagram">
     <h2>Circuit Diagram</h2>
-    <p>The ultrasonic sensor measures distance; the Arduino activates LEDs and the buzzer according to distance
-      thresholds.</p>
+    <p>The circuit connects the Arduino to the keypad, LCD, LEDs, passive buzzer, and potentiometer.</p>
     <img src="math-game-Arduino.jpg" alt="Arduino math game">
   </section>
 
@@ -93,30 +91,28 @@
     </thead>
     <tbody>
       <tr>
-        <th>
+        <td>
           <ul>
             <li>Low power consumption</li>
             <li>Recyclable components</li>
             <li>Modular design for easy upgrades</li>
           </ul>
-        </th>
-        <th>
+        </td>
+        <td>
           <ul>
             <li>Electronic waste from obsolete components</li>
             <li>Limited lifespan of certain parts</li>
           </ul>
-        </th>
-        <th>
+        </td>
+        <td>
           <ul>
             <li>Use of RoHS-compliant components</li>
             <li>Encourages repair and reuse</li>
             <li>Minimizes environmental footprint through efficient design</li>
           </ul>
+        </td>
       </tr>
     </tbody>
-        </th>
-        </th>
-      </tr>
     </table>
   </section>
 
@@ -218,7 +214,7 @@
   <section id="prototype">
     <h2>Prototype</h2>
     <p>The following image shows the assembled prototype on a breadboard.</p>
-    <img  id="prototypeImage" src="prototype.jpg" alt="Collision warning system prototype">
+    <img id="prototypeImage" src="prototype.jpg" alt="Assembled Arduino math game prototype on a breadboard">
   </section>
 
   <section id="code">
@@ -317,10 +313,9 @@ void askQuestion(int n) {
   int a, b;
   long answer;
   char sym;
-}
 
-// function to generate a random math question based on the selected difficulty tier
- int type = random(4);
+  // Generate a random math question based on the selected difficulty tier.
+  int type = random(4);
   if (type == 0) {
     a = random(1, addSubLimit[tier] + 1);
     b = random(1, addSubLimit[tier] + 1);
