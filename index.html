@@ -223,7 +223,7 @@
 
   <section id="code">
     <h2>Arduino Code</h2>
-    <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on distance readings from the HC-SR04 sensor.</p>
+    <p>The following Arduino code controls the keypad and LCD display for the math game.</p>
 <div class="code-container" style="position: relative;">
       <button class="copy-btn" onclick="copyCode()" 
               style="position:absolute; top:8px; right:8px; z-index:10;">
@@ -239,8 +239,8 @@
 
 
 // include libraries for LCD and Keypad
-#include <LiquidCrystal.h> 
-#include <Keypad.h> 
+#include &lt;LiquidCrystal.h&gt;
+#include &lt;Keypad.h&gt;
 
 // define the LCD pins  
 LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
@@ -443,8 +443,8 @@ void loop() {
 
   <section id="conclusion">
     <h2>Conclusion</h2>
-    <p>The system effectively demonstrates distance-based alerting using Arduino. It’s affordable, educational, and
-      sustainable through reusable components.</p>
+    <p>The math game demonstrates the use of Arduino for creating an interactive educational experience. 
+      It effectively utilizes the keypad and LCD display to engage users in solving mathematical problems.</p>
   </section>
 
  <section id="references">
