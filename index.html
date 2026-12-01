@@ -83,15 +83,41 @@
 
   <section id="environment">
     <h2>Environmental Impact Assessment</h2>
-    <ul>
-      <li><strong>Materials:</strong> The Arduino Uno is RoHS and WEEE compliant, limiting hazardous substances.
-      </li>
-      <li><strong>Energy Efficiency:</strong> The circuit draws minimal power (~50 mA at 5V), ideal for USB or
-        solar power.</li>
-      <li><strong>Reusability:</strong> All components are modular and reusable, reducing electronic waste.</li>
-      <li><strong>Packaging & Shipping:</strong> Ordering all components from a single supplier helps minimize
-        carbon footprint.</li>
-    </ul>
+    <table>
+      <thead>
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+        <th>Sustainability Evaluation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>
+          <ul>
+            <li>Low power consumption</li>
+            <li>Recyclable components</li>
+            <li>Modular design for easy upgrades</li>
+          </ul>
+        </th>
+        <th>
+          <ul>
+            <li>Electronic waste from obsolete components</li>
+            <li>Limited lifespan of certain parts</li>
+          </ul>
+        </th>
+        <th>
+          <ul>
+            <li>Use of RoHS-compliant components</li>
+            <li>Encourages repair and reuse</li>
+            <li>Minimizes environmental footprint through efficient design</li>
+          </ul>
+      </tr>
+    </tbody>
+        </th>
+        </th>
+      </tr>
+    </table>
   </section>
 
   <section id="bom">
@@ -207,78 +233,198 @@
       <pre class="line-numbers">
  
   <code id="arduinoCode" class="language-cpp">
-// Collision Warning System with Distance Sensor (HC-SR04)
-// Author: Ana Rodrigues
-// Oct 2, 2025
-// Object is farther than 50cm: Green LED lights up
-// Object is closer than 50 cm, but more than 10cm away: Yellow LED lights, buzzer plays 300Hz tone
-// Object is closer than 10cm: Red LED lights up, buzzer plays 500Hz tone
+// Math Game
+// Author: Jahnite Walker and Oluwamurewa Adebowale
+// Dec 1, 2026
 
-//LED pins
-const int greenLED = 2;
-const int yellowLED = 3;
-const int redLED = 4;
 
-// Ultrasonic sensor pins
-const int trigPin = 9;
-const int echoPin = 10;
+// include libraries for LCD and Keypad
+#include <LiquidCrystal.h> 
+#include <Keypad.h> 
 
-// Passive buzzer pin
-const int buzzer = 11;
+// define the LCD pins  
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
 
-void setup() {
-  pinMode(greenLED, OUTPUT);
-  pinMode(yellowLED, OUTPUT);
-  pinMode(redLED, OUTPUT);
-  pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
-  Serial.begin(9600);
+// define the keypad pins and layout
+const byte ROWS  = 4; 
+const byte COLS  = 4;
+
+// the keypad layout
+char keys[ROWS][COLS] = { 
+  {'1', '2', '3', 'A'},
+  {'4', '5', '6', 'B'},
+  {'7', '8', '9', 'C'},
+  {'*', '0', '#', 'D'}
+};
+
+// define the row and column pins for the keypad
+byte rowPins[ROWS] = {13, 10, 9, 8};
+byte colPins[COLS] = {7, 6, A0, A1};
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+
+// define led and buzzer pins
+const int greenLed = A2; 
+const int redLed = A3;
+const int buzzer = A4;
+
+// define the number of questions and limits for each operation and difficulty tier
+const int TOTAL_QUESTIONS = 10;
+const int addSubLimit[4] = {10, 50, 200, 999}; // Easy, Medium, Hard, Extreme
+const int multLimit[4]  =  {5, 10, 12, 25};
+const int divisLimit[4] =  {5, 10, 12, 20};
+int tier = 0;
+int score = 0;
+
+// function to wait for a key press from the keypad
+char waitKey() {
+  char k = NO_KEY;
+  while (k == NO_KEY) {
+    k = keypad.getKey();
+  }
+  return k;
 }
 
+// function to provide feedback based on whether the answer is correct or incorrect
+void feedback(bool correct) {
+  if (correct) {
+    digitalWrite(greenLed, HIGH);
+    tone(buzzer, 1500);
+   } else {
+     digitalWrite(redLed, HIGH);
+     tone(buzzer, 200);
+   }
+   delay(800);
+   digitalWrite(greenLed, LOW);
+   digitalWrite(redLed, LOW);
+   noTone(buzzer);
+}
+
+// function to allow the user to choose the difficulty tier
+void chooseTier() {
+  lcd.clear();
+  lcd.print("Pick level:");
+  lcd.setCursor(0, 1);
+  lcd.print("A:E B:M C:H D:X");
+  char k = NO_KEY;
+  while (k < 'A' || k  > 'D') {
+    k = waitKey();
+  }
+  tier = k - 'A';
+}
+
+// function to ask a math question based on the selected operation and difficulty tier
+void askQuestion(int n) {
+  int a, b;
+  long answer;
+  char sym;
+}
+
+// function to generate a random math question based on the selected difficulty tier
+ int type = random(4);
+  if (type == 0) {
+    a = random(1, addSubLimit[tier] + 1);
+    b = random(1, addSubLimit[tier] + 1);
+    answer = a + b;
+    sym = '+';
+  } else if (type == 1) {
+    a = random(1, addSubLimit[tier] + 1);
+    b = random(1, addSubLimit[tier] + 1);
+    if (a < b) {
+      int temp = a;
+      a = b;
+      b = temp;
+    }
+    answer = a - b;
+    sym = '-';
+  } else if (type == 2) {
+    a = random(2, multLimit[tier] + 1);
+    b = random(2, multLimit[tier] + 1);
+    answer = (long)a * b;
+    sym = 'x';
+  } else {
+    b = random(2, divisLimit[tier] + 1);
+    answer = random(1, divisLimit[tier] + 1);
+    a = b * answer;
+    sym = '/';
+  }
+
+  // display the question on the LCD
+  lcd.clear();
+  lcd.print("Q");
+  lcd.print(n);
+  lcd.print(": ");
+  lcd.print(a);
+  lcd.print(" ");
+  lcd.print(sym);
+  lcd.print(" ");
+  lcd.print(b);
+  lcd.setCursor(0, 1);
+  lcd.print("Ans: ");
+
+  // wait for the user to input their answer using the keypad
+  char typed[6] = "";
+  byte len = 0;
+  while (true) {
+    char k = waitKey();
+    if (k >= '0' && k <= '9' && len < 5) {
+      typed[len] = k;
+      len++;
+      typed[len] = '\0';
+      lcd.print(k);
+    } else if (k == '*' && len > 0) {
+      len--;
+      typed[len] = '\0';
+      lcd.setCursor(5 + len, 1);
+      lcd.print(" ");
+      lcd.setCursor(5 + len, 1);
+    } else if (k == '#' && len > 0) {
+      break;
+    }
+  }
+
+  // check if the user's answer is correct and provide feedback
+   bool correct = (atol(typed) == answer);
+  lcd.clear();
+  if (correct) {
+    score++;
+    lcd.print("Correct!");
+  } else {
+    lcd.print("Wrong! Answer:");
+    lcd.setCursor(0, 1);
+    lcd.print(answer);
+  }
+  feedback(correct);
+} 
+
+// function to display the final score and prompt the user to play again
+void showResults() {
+  lcd.clear();
+  lcd.print("Score: ");
+  lcd.print(score);
+  lcd.print("/");
+  lcd.print(TOTAL_QUESTIONS);
+  lcd.setCursor(0, 1);
+  lcd.print("Any key = again");
+  waitKey(); 
+}
+
+// setup function to initialize the LCD, set pin modes, and seed the random number generator 
+void setup() {
+  lcd.begin(16, 2);
+  pinMode(greenLed, OUTPUT);
+  pinMode(redLed, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+  randomSeed(analogRead(A5));
+}
+
+// main loop function to run the game, allowing the user to choose a difficulty tier, answer questions, and see their results
 void loop() {
-  // Measure distance
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
-
-  long duration = pulseIn(echoPin, HIGH);
-  long distance = duration * 0.034 / 2;
-
-  Serial.print("Distance: ");
-  Serial.print(distance);
-  Serial.println(" cm");
-  
-  //Error in measurement:
-  if (distance <= 0)
-    return;
-
-  //Too close:
-  if (distance <= 10) {
-    digitalWrite(greenLED, LOW);
-    digitalWrite(yellowLED, LOW);
-    digitalWrite(redLED, HIGH);
-    tone(buzzer, 500); // Play 500Hz tone
-    return;
+  chooseTier();
+  score = 0;
+  for (int i = 1; i <= TOTAL_QUESTIONS; i++) {
+    askQuestion(i);
   }
-
-  //Midrange:
-  if (distance <= 30) {
-    digitalWrite(greenLED, LOW);
-    digitalWrite(yellowLED, HIGH);
-    digitalWrite(redLED, LOW);
-    tone(buzzer, 300); // Play 300Hz tone
-    return;
-  }
-
-  //Normal status:
-  digitalWrite(greenLED, HIGH);
-  digitalWrite(yellowLED, LOW);
-  digitalWrite(redLED, LOW);
-  noTone(buzzer); // stop buzzer
-
-  delay(100);
+  showResults();
 }
     </code>
   </pre>
